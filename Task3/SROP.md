@@ -9,4 +9,25 @@
 
 <img width="1811" height="201" alt="Screenshot 2026-12-04 153307" src="https://github.com/user-attachments/assets/83789cb5-fdac-4254-ad23-0c063d524ec0" />
 
-- Có 1 syscall number đặc biệt thực hiện sigreturn, các tham số đều là ? 
+- Có 1 syscall number đặc biệt là `0xf` thực hiện sigreturn, các tham số đều là ? 
+
+<img width="430" height="202" alt="Screenshot 2026-12-04 222107" src="https://github.com/user-attachments/assets/64b0684c-8201-49d9-88cf-4a3afb463c0a" />
+
+<img width="957" height="486" alt="Screenshot 2026-12-04 222100" src="https://github.com/user-attachments/assets/a1826a3f-747d-476d-8502-0528635fca45" />
+
+- Mình viết script đưa giá trị 0xf vào rax và syscall, sau đó thêm thử 0x300 byte rác vào. Mình chạy đến và cho syscall thực thi thì thấy rằng cái syscall number `0xf` này lấy các byte rác nằm trên Stack và set vào các thanh ghi trên 
+- Điều này đồng nghĩa với việc mình có thể kiểm soát các thanh ghi theo giá trị mình mong muốn
+
+<img width="717" height="522" alt="Screenshot 2026-12-04 224351" src="https://github.com/user-attachments/assets/fedbeb94-295a-402b-98d3-c5652b487443" />
+
+<img width="948" height="801" alt="Screenshot 2026-12-04 224253" src="https://github.com/user-attachments/assets/542d722c-d1ad-4eee-aa94-52ebea24ff1a" />
+
+- Mình đã viết 1 framework sử dụng `SigreturnFrame`, SigreturnFrame sẽ tính toán và set đúng các giá trị được mình ghi cho các thanh ghi. LƯU Ý là frame phải nằm ở đầu Stack.
+- Do lúc thực thi cần phải có rsp và rip, mình set bừa 1 địa chỉ cho rsp  và đặt rip là syscall
+- Mình chạy tiếp thì các lệnh sau đó đều không gặp lỗi và thực hiện read() bình thường. Vậy nghĩa là nếu mình tìm có sẵn chuỗi `/bin/sh` thì có thể set thẳng cho các thanh ghi trong frame các giá trị cần thiết rồi gọi syscall execve luôn.
+
+<img width="952" height="77" alt="Screenshot 2026-12-04 230506" src="https://github.com/user-attachments/assets/e961ad57-8eb0-4fd4-b9e7-c1ac56c31913" />
+
+- Nhưng mình tìm thì chỉ có sẵn trong libc thôi nên mình sẽ qua cách khác
+
+### Cách 2
