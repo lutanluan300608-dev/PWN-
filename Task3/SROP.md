@@ -27,7 +27,7 @@
 <img width="948" height="801" alt="Screenshot 2026-12-04 224253" src="https://github.com/user-attachments/assets/542d722c-d1ad-4eee-aa94-52ebea24ff1a" />
 
 - Mình đã viết 1 framework sử dụng `SigreturnFrame`, SigreturnFrame sẽ tính toán và set đúng các giá trị được mình ghi cho các thanh ghi. LƯU Ý là frame phải nằm ở đầu Stack.
-- Do lúc thực thi cần phải có rsp và rip, mình set bừa 1 địa chỉ cho rsp  và đặt rip là syscall
+- Do lúc thực thi cần phải có rsp và rip, mình set địa chỉ vùng `.bss` cho rsp (Stack Pivot) và đặt rip là syscall
 - Mình chạy tiếp thì các lệnh sau đó đều không gặp lỗi và thực hiện read() bình thường. Vậy nghĩa là nếu mình tìm có sẵn chuỗi `/bin/sh` thì có thể set thẳng cho các thanh ghi trong frame các giá trị cần thiết rồi gọi syscall execve luôn (không cần read).
 
 <img width="952" height="77" alt="Screenshot 2026-12-04 230506" src="https://github.com/user-attachments/assets/e961ad57-8eb0-4fd4-b9e7-c1ac56c31913" />
