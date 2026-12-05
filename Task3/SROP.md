@@ -22,7 +22,7 @@
 - Mình viết script đưa giá trị 0xf vào rax và syscall, sau đó thêm thử 0x300 byte rác vào. Mình chạy đến và cho syscall thực thi thì thấy rằng cái syscall number `0xf` này lấy các byte rác nằm trên Stack và set vào các thanh ghi trên 
 - Điều này đồng nghĩa với việc mình có thể kiểm soát các thanh ghi theo giá trị mình mong muốn
 
-<img width="717" height="522" alt="Screenshot 2026-12-04 224351" src="https://github.com/user-attachments/assets/fedbeb94-295a-402b-98d3-c5652b487443" />
+<img width="373" height="386" alt="Screenshot 2026-12-05 204216" src="https://github.com/user-attachments/assets/c7cecae4-a43f-4f00-ad31-1e2863999c8c" />
 
 <img width="948" height="801" alt="Screenshot 2026-12-04 224253" src="https://github.com/user-attachments/assets/542d722c-d1ad-4eee-aa94-52ebea24ff1a" />
 
