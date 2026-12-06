@@ -32,6 +32,7 @@
 
 ### Get Flag
 <img width="378" height="186" alt="Screenshot 2026-12-06 223935" src="https://github.com/user-attachments/assets/4c55b4b0-1625-40ec-aec3-cb3cd92ed8a9" />
+<img width="977" height="218" alt="Screenshot 2026-12-06 232911" src="https://github.com/user-attachments/assets/8e710752-a5ac-473f-bd3c-3b0d32dac71d" />
 
 
 ## Final Script 
