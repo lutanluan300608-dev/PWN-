@@ -94,12 +94,12 @@ Registers     ALU       Memory
 ```
 - Quá trình trên gọi là **Fetch**
 
-Instruction = CPU được giao việc gì
-Fetch = đi lấy công việc
-Decode = đọc và hiểu công việc
-Control = điều phối ai phải làm
-Execute = thực hiện công việc
-Result = nhận kết quả
+- Instruction = CPU được giao việc gì
+- Fetch = đi lấy công việc
+- Decode = đọc và hiểu công việc
+- Control = điều phối ai phải làm
+- Execute = thực hiện công việc
+- Result = nhận kết quả
 
 
 
