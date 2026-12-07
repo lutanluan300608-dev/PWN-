@@ -29,4 +29,36 @@ arr[index] = 0xffffffffab00 + index * 8 = ???
 
 <img width="1055" height="591" alt="Screenshot 2026-12-07 175333" src="https://github.com/user-attachments/assets/3ae48469-dda0-4255-a219-f3182e517e5c" />
 
-- Kiểm tra thử thì nó đúng là trước biến acc 
+- Kiểm tra thử thì nó đúng là trước biến acc
+
+<img width="1158" height="872" alt="Screenshot 2026-12-07 183835" src="https://github.com/user-attachments/assets/309a8fcf-de53-4107-8c5f-489a9993ba53" />
+
+- Mình có thể truy cập về phía trên của biến acc
+
+<img width="455" height="105" alt="Screenshot 2026-12-07 184336" src="https://github.com/user-attachments/assets/98515666-fba9-4583-9c4c-46ad9be85480" />
+
+- Trong file binary cũng có sẵn hàm get_shell, mình có thể tận dụng việc truy cập các phần tử phía trên biến acc và ghi đè địa chỉ get_sehll() vào, ví dụ như địa chỉ GOT.
+
+### Khai thác
+- Do mục tiêu của mình là ghi đè địa chỉ get_shell() vào địa chỉ GOT, nên mình cần leak được binary trước
+
+<img width="936" height="461" alt="Screenshot 2026-12-07 233810" src="https://github.com/user-attachments/assets/fa7f7158-4db6-488e-a9ef-a082ad416b26" />
+
+- Mình thấy là phía trên acc có 1 địa chỉ binary đang trỏ tới chính nó, đếm từ đầu acc trở lên thì nó nằm ở vị trí -5. Mình sẽ chọn account với index -5 và chọn option 4 là show info để in ra địa chỉ binary.
+
+
+<img width="497" height="182" alt="Screenshot 2026-12-07 233605" src="https://github.com/user-attachments/assets/9900df55-f7a9-493f-9140-c1e60ca328e7" />
+
+- Sau khi leak được binary, mình sẽ chọn 1 địa chỉ GOT của 1 hàm để ghi đè
+
+<img width="932" height="743" alt="Screenshot 2026-12-07 234522" src="https://github.com/user-attachments/assets/200011ee-3184-4ade-a45d-006a4f0279ef" />
+
+- Mình xem thử thì có địa chỉ hàm exit thỏa mãn mục tiêu của mình. Hàm exit nằm ở vị trí index = -9, mình sẽ ghi đè hàm exit bằng hàm get_shell
+- Mình sẽ nhập index = -9 và chọn option 3 là change money: cho phép mình truy cập vào phần tử thứ index và ghi dữ liệu vào
+
+<img width="687" height="158" alt="Screenshot 2026-12-07 234223" src="https://github.com/user-attachments/assets/ed5dcbcc-aa4e-412b-9fc8-7a1471804db0" />
+
+- Do scanf của change money dùng định dạng %lu nên mình cần encode chuỗi địa chỉ get_shell(đang ở dạng string)
+
+## Final Script
+<img width="701" height="567" alt="Screenshot 2026-12-07 235208" src="https://github.com/user-attachments/assets/132e0510-d1d8-4084-a75e-c458f39b3221" />
