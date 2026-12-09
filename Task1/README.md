@@ -235,15 +235,18 @@ sudo docker run -d -p 9993:9993 --name bof7_container bof7
 
 ```
 
--Xem binary đang chạy libc nào 
+- Xem binary đang chạy libc nào 
 ```
-sudo docker exec ID_CONTAINER
+sudo docker exec -it ID_CONTAINER_ID /bin/sh
 $ ldd IMAGE 
 ```
 
+- Copy file libc ra
 
-
--Dừng và xóa container:
+```
+docker cp CONTAINER_ID:/lib/x86_64-linux-gnu/libc.so.6 libc.so.6
+```
+- Dừng và xóa container:
 ```
 sudo docker stop bof7_container && sudo docker rm bof7_container
 
