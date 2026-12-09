@@ -1,13 +1,13 @@
 # BIT
 
--Bit là đơn vị thông tin nhỏ nhất mà máy tính thường dùng để biểu diễn dữ liệu.
+- Bit là đơn vị thông tin nhỏ nhất mà máy tính thường dùng để biểu diễn dữ liệu.
 
 Một bit chỉ có 2 trạng thái:
 
 0
 1
 
--Có thể tưởng tượng nó giống một công tắc:
+- Có thể tưởng tượng nó giống một công tắc:
 
 TẮT  → 0
 BẬT  → 1
@@ -15,13 +15,13 @@ Vậy:
 
 1 bit = 0 hoặc 1.
 
--Máy tính biểu diễn thông tin bằng rất nhiều bit:
+- Máy tính biểu diễn thông tin bằng rất nhiều bit:
 
 10110100
 
-Đây là một chuỗi gồm 8 bit.
+Trên là một chuỗi gồm 8 bit.
 
--1 byte = 8 bits
+- 1 byte = 8 bits
 
 **Vì 1 bit chỉ có: 0 hoặc 1 nên nó biểu diễn được 2 giá trị.**
 n bit → 2ⁿ khả năng
@@ -41,7 +41,7 @@ Vì vậy 1 byte (8 bit) có thể biểu diễn 256 giá trị khác nhau, từ
 
 
 # Hex(Hexadecimal): Hệ thập lục phân-> 16
--Gồm: 0 1 2 3 4 5 6 7 8 9 A B C D E 
+- Gồm: 0 1 2 3 4 5 6 7 8 9 A B C D E 
 Trong Binary: 1010
 Trong Hex: A
 
@@ -130,8 +130,8 @@ MSB         LSB
 =>Big-endian hay Little-endian chỉ **thay đổi thứ tự** các byte trong Memory, **Không thay đổi nội dung**
 
 # Cách đọc hệ thập phân
--Gồm các số từ 0-9  
--Ví dụ số 369, chia ra:
+- Gồm các số từ 0-9  
+- Ví dụ số 369, chia ra:
 ```
 Hệ số nhân      100     10    1
 Số               3       6    9
@@ -141,8 +141,8 @@ Số               3       6    9
 =>Cứ mỗi số phía trước sẽ có hệ số nhân lớn hơn gấp 10  
 
 # Cách đọc hệ nhị phân
--Cũng gần giống với hệ thập phân, nhưng hệ số nhân sẽ chỉ còn gấp 2 lần  
--Ví dụ: có số 1011, đọc theo kiểu 
+- Cũng gần giống với hệ thập phân, nhưng hệ số nhân sẽ chỉ còn gấp 2 lần  
+- Ví dụ: có số 1011, đọc theo kiểu 
 ```
 Hệ số nhân      8    4    2    1
 Số              1    0    1    1
