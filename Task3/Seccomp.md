@@ -17,7 +17,14 @@ seccomp-tools dump ./file
 2. Vô hiệu hóa hoặc chuyển hướng chương trình để tránh seccomp
 3. Khai thác trước khi chương trình chạy seccomp
 
-# Bypass seccomp bằng cách ghi đè
+# 1. Sử dụng các hàm có sẵn
+
+
+
+
+
+
+# 2. Bypass seccomp bằng cách ghi đè
 - Source: https://dreamhack.io/wargame/challenges/59
 
 ## Phân tích code
