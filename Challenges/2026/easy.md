@@ -8,5 +8,32 @@
 3. Make noise: in ra tên tất cả user cùng với ký tự ngẫu nhiên phía dưới
 4. Exit: thực thi exit()
 
+- Name được nhập vào sẽ được nằm trong mảng users. Mình sẽ vào gdb để xem phía trên và dưới mảng users có gì để khai thác
 
+<img width="372" height="110" alt="Screenshot 2026-12-11 220735" src="https://github.com/user-attachments/assets/7f232c93-8418-47c3-ac62-016f8466c06e" />
+
+- Quan sát thì mấy thấy có cả hàm win ở đây, mình có thể dùng cách Ret2win để lấy shell
+
+# Khai thác
+## Lớp bảo vệ
+<img width="810" height="248" alt="Screenshot 2026-12-11 220552" src="https://github.com/user-attachments/assets/1216ce87-f1b6-4e6c-955e-bbbb7ff1fdc5" />
+
+- PIE tắt và RELRO là Patrial RELRO, mình có thể ghi đè GOT 
+
+## GDB
+<img width="1077" height="810" alt="Screenshot 2026-12-11 221951" src="https://github.com/user-attachments/assets/3b5733a1-64fe-4039-aeba-ebe2f3d4f072" />
+
+- Nhập thử user id 0 và xem thì mình thấy là phía trên mảng users là bảng GOT của các hàm, mình có thể tận dụng OOB ghi id là số âm và nhập name để ghi đè các hàm thành hàm win()
+
+<img width="1076" height="741" alt="Screenshot 2026-12-11 223401" src="https://github.com/user-attachments/assets/a1ad5b79-ba11-4cc3-8f7c-8cd47aa86cc0" />
+
+- Mình nhập id = -1 và xem offset là bao nhiêu, mình tính được là 80 byte thì vẫn chưa đủ trỏ tới bảng GOT, nếu ghi id là -2 sẽ trỏ được tới bảng GOT nhưng mình sẽ ghi lên hàm system, điều này có thể dẫn tới lỗi khi nhảy vào hàm win và thực thi system. Thế nên mình cần ghi lại đúng địa chỉ plt của hàm system, rồi chọn 1 trong các hàm ở dưới để ghi đè hàm win()
+- _**NOTE**_: Mình có thể biết offset nhanh luôn bằng cách xem lúc nhập name thì nó chỉ read 80 byte. Chứ không cần đếm từng dòng.
+
+- Lựa chọn hàm exit() để ghi đè sẽ an toàn nhất vì có thể chọn 1 option riêng ở menu cho exit(), nhưng với điều kiện mình phải ghi đúng lại những địa chỉ GOT khác của các hàm bên trên exit để gây lỗi (do mình không trỏ thẳng tới exit được mà chỉ có thể ghi từ system xuống). Nhưng do 1 số hàm là địa chỉ của libc nên mình phải leak libc.
+- Nhưng để ý kỹ thì ngay sau khi nhập id và name xong thì chương trình sẽ quay lại main và chạy printf in ra chuỗi "Input your choice:", tức sau khi ghi đè xong sẽ thực hiện printf, mà printf lại nằm ngay dưới system -> mình có thể ghi ngay địa chỉ hàm win vào GOT của printf rồi ngay sau khi ghi đè, sẽ thực thi hàm win().
+
+## Viết Script
+
+<img width="780" height="547" alt="Screenshot 2026-12-11 230023" src="https://github.com/user-attachments/assets/8c89b202-dd5b-4b63-a2e0-a4ec7c50600a" />
 
