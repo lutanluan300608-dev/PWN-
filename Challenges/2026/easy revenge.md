@@ -16,6 +16,13 @@
 - Dù vậy mình đã biết được offset là 11 hàng, vậy để truy cập lên thêm 11 hàng nữa (ngay tại setbuf và bên dưới là system) thì mình cần trừ con số index âm đó đi 1
 
 
+<img width="1097" height="416" alt="Screenshot 2026-12-12 214333" src="https://github.com/user-attachments/assets/83a55c5c-9b34-44a8-9842-82c771599c9b" />
+
+- Sau khi nhập index = 230584300921369393 thì mình đã trỏ tới được setbuf thành công. PIE tắt nên mình cứ việc ghi đè lại đúng các hàm từ trên xuống đến hàm printf() thì ghi đè bằng hàm win() là được.
+
+## Script
+<img width="597" height="731" alt="Screenshot 2026-12-12 213103" src="https://github.com/user-attachments/assets/11d789d1-3824-4aec-aa6f-1a39347a2aef" />
 
 
 
+- **_NOTE:_** Mình dùng hàm read để đọc và lấy đúng 8 byte địa chỉ đầu tiên của system GOT, nếu chỉ gửi mỗi địa chỉ exe.got['system'] thì sẽ dẫn đến sai lệch, do ban đầu system trong bảng GOT không trỏ tới exe.got['system']
