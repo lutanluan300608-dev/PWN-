@@ -26,3 +26,4 @@
 
 
 - **_NOTE:_** Mình dùng hàm read để đọc và lấy đúng 8 byte địa chỉ đầu tiên của system GOT, nếu chỉ gửi mỗi địa chỉ exe.got['system'] thì sẽ dẫn đến sai lệch, do ban đầu system trong bảng GOT không trỏ tới exe.got['system'].
+- Vì nó lấy ngay trong bảng GOT nên đôi khi cũng có thể gặp lỗi, nên ưu tiên dùng cách leak libc hơn
