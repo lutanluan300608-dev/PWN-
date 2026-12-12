@@ -1,0 +1,21 @@
+# Phân tích code
+<img width="703" height="410" alt="Screenshot 2026-12-12 184514" src="https://github.com/user-attachments/assets/563f4420-2a44-4ae3-a8e1-c2a09efadb4d" />
+
+- Bài này giống với bài easy mình đã giải nhưng có điều ở hàm input_player() có thêm điều kiện để giới hạn truy cập index mảng user, nếu mình nhập từ -1 trở về trước thì format %llu sẽ biến index thành một số rất lớn vượt qua cả giới hạn 230584300921369394.
+- Vì không thể khai thác với việc nhập index là số âm, vậy mình sẽ nhập 1 số cực lớn nhưng vẫn nằm trong giới hạn index. Vì khi nhập xong con số index sẽ được nhân thêm với 80 để trỏ đúng vị trí để nhập name, mà con số đó đã rất lớn thì nhân với 80 sẽ còn lớn hơn, nó sẽ bị integer overflow và biến thành 1 con số khác, cụ thể là số âm.
+
+
+# Khai thác 
+## Lớp bảo vệ
+<img width="965" height="268" alt="Screenshot 2026-12-12 185837" src="https://github.com/user-attachments/assets/dc22f2a1-e31e-46bf-9652-d899f31f53c7" />
+
+## GDB
+<img width="1372" height="641" alt="Screenshot 2026-12-12 185745" src="https://github.com/user-attachments/assets/6301fbd6-2ea8-4f0a-8de0-1c9184444f16" />
+
+- Mình nhập thử index là 230584300921369394 thì lại trỏ tới __dso_handle. Tức index đã biến thành 1 số âm và trỏ ngược lên trên nhưng vẫn chưa chạm được tới bảng GOT.
+- Dù vậy mình đã biết được offset là 11 hàng, vậy để truy cập lên thêm 11 hàng nữa (ngay tại setbuf và bên dưới là system) thì mình cần trừ con số index âm đó đi 1
+
+
+
+
+
