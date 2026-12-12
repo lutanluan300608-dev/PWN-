@@ -14,7 +14,7 @@
 
 - Quan sát thì mấy thấy có cả hàm win ở đây, mình có thể dùng cách Ret2win để lấy shell
 
-# Khai thác
+# 1. Khai thác bằng việc ghi đè printf 
 ## Lớp bảo vệ
 <img width="810" height="248" alt="Screenshot 2026-12-11 220552" src="https://github.com/user-attachments/assets/1216ce87-f1b6-4e6c-955e-bbbb7ff1fdc5" />
 
@@ -35,5 +35,21 @@
 
 ## Viết Script
 
-<img width="780" height="547" alt="Screenshot 2026-12-11 230023" src="https://github.com/user-attachments/assets/8c89b202-dd5b-4b63-a2e0-a4ec7c50600a" />
+<img width="718" height="543" alt="Screenshot 2026-12-13 003507" src="https://github.com/user-attachments/assets/80e81883-950d-4045-ad74-6943707a3e7b" />
+
+
+# 2. Khai thác bằng cách leak libc
+
+<img width="946" height="845" alt="Screenshot 2026-12-13 003955" src="https://github.com/user-attachments/assets/0772ded4-5743-4618-8254-6dc5ed515dec" />
+
+- Vì index -2 là system, mà nó đang không chứa địa chỉ libc nên mình sẽ chọn index -3 để trỏ tới puts đang chứa libc
+
+<img width="485" height="168" alt="Screenshot 2026-12-13 005521" src="https://github.com/user-attachments/assets/ba76a90a-50af-405f-953e-ea5eb9fd17c1" />
+<img width="521" height="55" alt="Screenshot 2026-12-13 005454" src="https://github.com/user-attachments/assets/2d43b542-fbe9-4fad-a6d4-c757cfc539a8" />
+
+- Leak được libc rồi tính offset và sau đó là ghi đè hàm printf thành win
+
+## Script
+
+<img width="867" height="698" alt="Screenshot 2026-12-13 010306" src="https://github.com/user-attachments/assets/d6a1f658-2ddd-4d27-ae18-7921b9192fc8" />
 
