@@ -5,4 +5,5 @@
 
 # Final Script
 
-![Uploading Screenshot 2026-12-16 150629.png…]()
+<img width="715" height="647" alt="Screenshot 2026-12-16 150629" src="https://github.com/user-attachments/assets/4fe3286e-38f1-46e4-bfeb-7decf76255fe" />
+
