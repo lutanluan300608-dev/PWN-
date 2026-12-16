@@ -13,6 +13,7 @@ https://dreamhack.io/wargame/challenges/835
 
 - Sau khi ghi vào buf mình thấy biến v5 đang giữ giá trị -1. Mà v5 nằm ngay dưới buf nên mình có thể ghi từ buf tràn qua biến v5 cho thành 1.
 
+# Final Script
 <img width="563" height="310" alt="Screenshot 2026-12-16 143439" src="https://github.com/user-attachments/assets/a934ee59-03d0-4c80-98e6-6e4eb7cf8a03" />
 
 
