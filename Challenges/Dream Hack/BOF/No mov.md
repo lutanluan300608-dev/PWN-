@@ -10,3 +10,7 @@ https://dreamhack.io/wargame/challenges/1184
 - Để khai thác bài này mình cần dùng các lệnh khác để tương tác với thanh ghi.
 
 # Khai thác
+
+
+# Final Script 
+  <img width="502" height="781" alt="Screenshot 2026-12-17 015831" src="https://github.com/user-attachments/assets/55b7fc9c-9645-4e24-bf9d-1f21c71833c7" />
