@@ -14,7 +14,7 @@
 
 - Như mình thấy, sau khi memset thì 8 byte đầu vẫn còn nhưng 8 byte sau đã thành null
 
-3. memset lần 3
+3. memset lần 2
 
 <img width="1482" height="677" alt="Screenshot 2026-12-17 180350" src="https://github.com/user-attachments/assets/28c2ebfb-70e0-424d-919c-9679d36d3c1b" />
 
