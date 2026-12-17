@@ -14,7 +14,7 @@ return a+b;
 a và b là Parameter
 giá trị được truyền vào là Argument   
 
-# Calling Convention = quy tắc để các function giao tiếp với nhau.
+# Calling Convention = quy tắc truyền thanh ghi khi gọi hàm.
 CPU cần biết một cách thống nhất:  
   
   dữ liệu đưa vào function ở đâu?  
