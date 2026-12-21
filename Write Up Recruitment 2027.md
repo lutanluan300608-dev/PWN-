@@ -1,4 +1,4 @@
-$$\color{cyan}{\text{Tiêu đề phụ}}$$
+# A_gift_for_AT23
 ## Phân tích code
 <img width="638" height="467" alt="Screenshot 2026-12-20 222905" src="https://github.com/user-attachments/assets/bb1158b0-b81c-4834-b361-ececbf6d9116" />
 
@@ -134,6 +134,8 @@ p.interactive()
 ## Note những điều em học được
 1. Do em mất rất nhiều thời gian ở đoạn leak địa chỉ binary (mà không cần thiết đến). Em cần phải tập trung suy nghĩ vào những cái em có thể điều khiển được. Nếu đã có được hướng khai thác thì em cần chú ý những phần mà em sắp dùng đến. Ví dụ mục tiêu của em là quay về hàm main() qua saved-rip thì cần phải quan sát kỹ saved-rip và địa chỉ hàm main()
 2. Từ bài này mà em cũng học thêm được về địa chỉ và cách sắp xếp dữ liệu trong trang nhớ.
-- Một file chương trình
+- Một file chương trình sẽ gồm nhiều trang nhớ khác nhau, mỗi trang nhớ có kích thước 4096 byte. Khi chạy chương trình thì các trang nhớ sẽ được sắp xếp có thể không theo thứ tự mà rải vào những vùng trống.
+- Hàm main() là dữ liệu nằm trong 1 trang nhớ, và 12 bit thấp đó chính là offset từ đầu trang nhớ đang chứa hàm main() đến hàm main(). Chính vì vậy dù chạy bao nhiêu lần thì 12 bit cuối đó cũng không đổi.
+- Lưu ý là 12 bit cuối đó là page offset (offset của trang nhớ đó) chứ không phải offset tính từ binary base. 
 
 
