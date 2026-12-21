@@ -165,7 +165,7 @@ main = saved_rbp + 0x28
 ```
 <img width="1477" height="416" alt="Screenshot 2026-12-21 011228" src="https://github.com/user-attachments/assets/58b3684f-0c80-4dc6-9f82-9edbf0c75d97" />
 
-- Sau khi leak canary thì em thấy là hàm puts() nó chỉ in ra được tới 6 byte của saved-rbp. Vì lúc này không có cách leak được saved-rip để lấy địa chỉ nên em đã chuyển hướng sang dùng địa chỉ saved-rbp, là địa chỉ Stack mà em leak được.
+- Sau khi leak canary thì em thấy là hàm puts() nó chỉ in ra được tới 6 byte của saved-rbp. Vì lúc này không có cách leak được saved-rip để lấy địa chỉ binary nên em đã chuyển hướng sang dùng địa chỉ saved-rbp, là địa chỉ Stack mà em leak được.
 - Vì có địa chỉ Stack nên em có thể tính offset đến các địa chỉ khác trên Stack, rồi em có thể ghi đè saved-rip bằng địa chỉ mình muốn. Nhưng không có địa chỉ nào mà em có thể khai thác được.
 - Lúc này em thử quay lại đi theo hướng ban đầu của em là return về hàm main, không cần đến Stack. Nhưng em vẫn mất rất lâu thời gian suy nghĩ vì em nghĩ phải leak được binary thì mới quay về main mà khai thác tiếp được.
 - Đến khi quan sát kỹ đặc điểm của địa chỉ binary hàm main() thì em mới tìm được cách quay về main mà không cần leak địa chỉ.
