@@ -190,9 +190,6 @@ p.sendafter(b'> ',payload)
 
 ### LIBC LEAK
 
-<img width="1101" height="430" alt="Screenshot 2026-12-21 213934" src="https://github.com/user-attachments/assets/9cbbec74-2c05-423f-a532-1c5ef976a53b" />
-
-
 ```py
 payload = b'P'*0x40
 p.sendafter(b'> ',payload)
