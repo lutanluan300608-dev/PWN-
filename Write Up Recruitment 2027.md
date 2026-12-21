@@ -1,19 +1,23 @@
 <h1 align="center">a_gift_for_AT23</h1>
-## Phân tích code
+
+# Phân tích code
+<img width="640" height="112" alt="image" src="https://github.com/user-attachments/assets/2be1dbc7-b3cf-40dd-8a34-f37d1ca04d79" />
+
+- Hàm main() sẽ gọi hàm gift()
 <img width="638" height="467" alt="Screenshot 2026-12-20 222905" src="https://github.com/user-attachments/assets/bb1158b0-b81c-4834-b361-ececbf6d9116" />
 
-- Hàm main sẽ gọi hàm gift()
+
 - Khi vào hàm gift() thì ngay lập tức em thấy rõ ngay lỗi Buffer Overflow. Em kiểm tra thì không thấy trong file binary không có hàm nào để lấy shell hay in ra flag.
 - Vì chỉ có 2 lần read nên lần đầu tiên em sẽ dùng để leak canary, lần thứ 2 sẽ dùng để ghi đè saved-rip
 
-## Lớp bảo vệ
+# Lớp bảo vệ
 <img width="1060" height="217" alt="Screenshot 2026-12-20 234257" src="https://github.com/user-attachments/assets/71442bd4-1a1d-40d0-bb79-643a19e118a9" />
 
 - Do là PIE bật nên em định là khi leak canary sẽ leak luôn cả saved-rip của hàm gift() để lấy địa chỉ binary. Rồi ở lần read thứ 2 em sẽ return về hàm main() để chạy lại hàm gift() tiếp tục exploit.
 - Lần thứ 2 em sẽ leak địa chỉ libc sau đó lấy gadget cần thiết và nhảy vào hàm system()
 
 
-## Khai thác
+# Khai thác
 ### Leak Canary
 ```py
 payload = b'A'*25
