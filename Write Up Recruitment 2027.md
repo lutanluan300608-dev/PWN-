@@ -17,8 +17,6 @@
 - Do format nhập vào của scanf v6, v4 là `%lu` (số nguyên 8 byte không dấu) nhưng khi thực hiện so sánh thì cả 2 biến đều bị ép kiểu lại còn `int` (số nguyên 4 byte có dấu). Nên nếu em nhập vào 1 số cực lớn với `%lu` và vượt kích thước của `int`, số đó khi qua so sánh dạng `int` sẽ bị ép ngược về số âm, và em có thể try cập được ngược lên các giá trị phía trên.    
 _**-> Interger Overflow + Out of bounds**_
 
-<img width="970" height="503" alt="Screenshot 2026-12-21 183449" src="https://github.com/user-attachments/assets/51abb2e0-117b-41ab-80d2-4ee8dd1ab49b" />
-
 <img width="970" height="503" alt="Screenshot 2026-12-21 183449" src="https://github.com/user-attachments/assets/4f8c185d-9374-4e19-b6d2-4807907df411" />
 
 - Em có chạy và nhập thử thì thấy rằng không cần nhập 1 số cực lớn để khi ép kiểu bị ép về số âm. Việc nhập số âm ngay từ đầu vào scanf với format %lu thì số đó sẽ bị ép sang 1 số dương rất lớn, sau đó khi so sánh thì lại bị ép về đúng số âm em đã nhập.
@@ -35,7 +33,7 @@ _**-> Interger Overflow + Out of bounds**_
 
 <img width="202" height="62" alt="Screenshot 2026-12-21 185127" src="https://github.com/user-attachments/assets/91aeb936-379f-4767-815c-dfe8c977f574" />
 
-- Đọc kĩ thì em thấy chỉ có option 4 là sử dụng hàm puts, với tham số là biến note. Vậy em có thể ghi vào biến note chuỗi `/bin/sh\0` rồi ghi đè đè GOT hàm puts thành hàm system, sau đó chọn option 4 để thực thi system.
+- Đọc kĩ thì em thấy chỉ có option 4 là sử dụng hàm puts, với tham số là biến note. Vậy em có thể ghi vào biến note chuỗi `/bin/sh\0` rồi ghi đè đè GOT hàm puts thành hàm system, sau đó chọn option 4 để thực thi system. 
 
 ### Leak libc và tính libc base
 ```
@@ -48,6 +46,9 @@ libc_leak = int(p.recvline()[:-1],16)
 print(hex(libc_leak))
 libc.address = libc_leak - 0x60100
 ```
+<img width="512" height="83" alt="Screenshot 2026-12-21 200507" src="https://github.com/user-attachments/assets/f62a84c8-2b57-4c21-b891-6745df90c91f" />
+
+- Em truy cập ngược lên và in ra được địa chỉ libc của hàm printf, rồi từ đó tính được offset libc base
 
 ### Ghi biến note
 ```
@@ -64,7 +65,8 @@ p.sendlineafter(b'gia tri: ', hex(libc.sym['system']).encode())
 
 p.sendlineafter(b'lua chon> ',b'4')
 ```
-
+- Do đến lúc đầu khi ghi đè GOT hàm puts em gửi `p64(libc.sym[system])` nhưng lại gặp lỗi. Lúc đó em đổi sang cách in ra địa chỉ system, rồi copy và nhập từ bàn phím vào, sau đó chọn option 4 và tạo shell.
+- 
 
 
 
