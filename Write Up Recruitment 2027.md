@@ -73,7 +73,7 @@ p.sendlineafter(b'lua chon> ',b'4')
 
 - Em nhập vào p64 của địa chỉ system và đúng là scanf đã trả về 0 
 
-## Script 
+# Script 
 ```py
 #!/usr/bin/env python3
 
@@ -206,7 +206,7 @@ p.sendafter(b'> ', payload)
 - Do flag không nằm ở thư mục hiện tại mà nằm ở thư mục gốc nên em cần thêm dấu "/" ở phía trước làm đường dẫn flag.
 
 
-## Script của em
+# Script của em
 ```py
 #!/usr/bin/env python3
 
