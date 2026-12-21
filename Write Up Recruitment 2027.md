@@ -1,6 +1,41 @@
 <h1 align="center">TIỆM BIMBIM CỦA HNAIW</h1>
 
 # Phân tích IDA
+<img width="1327" height="677" alt="Screenshot 2026-12-21 175406" src="https://github.com/user-attachments/assets/f3e6e978-4dfc-486d-b829-166ce054942b" />
+
+- Ở hàm main() thì chương trình sẽ chạy 1 vòng lặp vô hạn cho phép em chọn các option khác nhau
+1. Nhập giá bimbim: cho phép em nhập vào biến v6 để chọn vị trí, v6 sẽ là biến index. Và nhập giá trị (dữ liệu) vào biến v5. Rồi chương trình sẽ ghi giá trị vào vào vị trí index em nhập.
+2. Xem giá bimbim: chọn vị trí bằng cách nhập vào biến v4, v4 sẽ là index và chương trình sẽ in ra giá trị tại index em nhập. 
+3. Ghi lời nhắn: nhập dữ liệu vào biến note 
+4. Xem lời nhắn: in ra lời nhắn
+5. Thoát chương trình
+
+# Xác định Bug
+
+<img width="648" height="608" alt="Screenshot 2026-12-21 182316" src="https://github.com/user-attachments/assets/9deb661b-ce3d-4ef2-b443-6842374cfcb9" />
+
+- Do format nhập vào của scanf v6, v4 là `%lu` (số nguyên 8 byte không dấu) nhưng khi thực hiện so sánh thì cả 2 biến đều bị ép kiểu lại còn `int` (số nguyên 4 byte có dấu). Nên nếu em nhập vào 1 số cực lớn với `%lu` và vượt kích thước của `int`, số đó khi qua so sánh dạng `int` sẽ bị ép ngược về số âm, và em có thể try cập được ngược lên các giá trị phía trên. -> Interger Overflow + Out of bounds
+
+<img width="970" height="503" alt="Screenshot 2026-12-21 183449" src="https://github.com/user-attachments/assets/51abb2e0-117b-41ab-80d2-4ee8dd1ab49b" />
+
+<img width="970" height="503" alt="Screenshot 2026-12-21 183449" src="https://github.com/user-attachments/assets/4f8c185d-9374-4e19-b6d2-4807907df411" />
+
+- Em có chạy và nhập thử thì thấy rằng không cần nhập 1 số cực lớn để khi ép kiểu bị ép về số âm. Việc nhập số âm ngay từ đầu vào scanf với format %lu thì số đó sẽ bị ép sang 1 số dương rất lớn, sau đó khi so sánh thì lại bị ép về đúng số âm em đã nhập.
+
+# Lớp bảo vệ
+<img width="926" height="230" alt="Screenshot 2026-12-21 184545" src="https://github.com/user-attachments/assets/699d1117-ede3-4be9-95aa-bdeee2f29e3f" />
+
+- Với Patrial RELRO thì em nghĩ có thể đi theo hướng ghi đè GOT.
+
+# Khai thác
+<img width="937" height="875" alt="Screenshot 2026-12-21 184531" src="https://github.com/user-attachments/assets/2a2188bc-0e7b-41c1-9fb5-ed8090e01c6b" />
+
+- Vì có thể truy cập index âm nên em đã kiểm tra phía trên của mảng table và ngay trên đó chính là bảng GOT. Vậy nhờ vào option 2 mà em có thể in ra được địa chỉ libc và option 1 để ghi đè GOT của 1 hàm nào đó.
+
+<img width="202" height="62" alt="Screenshot 2026-12-21 185127" src="https://github.com/user-attachments/assets/91aeb936-379f-4767-815c-dfe8c977f574" />
+
+- Đọc kĩ thì em thấy chỉ có option 4 là sử dụng hàm puts, với tham số là biến note. Vậy em có thể ghi vào biến note chuỗi `/bin/sh\0` rồi ghi đè đè GOT hàm puts thành hàm system, sau đó chọn option 4 để thực thi system.
+
 
 
 
