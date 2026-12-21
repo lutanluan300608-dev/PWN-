@@ -1,4 +1,4 @@
-<h1 align="center">a_gift_for_AT23</h1>
+<h1 align="center">A gift for AT23</h1>
 
 # Phân tích code
 <img width="640" height="112" alt="image" src="https://github.com/user-attachments/assets/2be1dbc7-b3cf-40dd-8a34-f37d1ca04d79" />
