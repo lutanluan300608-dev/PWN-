@@ -142,4 +142,4 @@ p.interactive()
 - Hàm main() là dữ liệu nằm trong 1 trang nhớ, và 12 bit thấp đó chính là offset từ đầu trang nhớ đang chứa hàm main() đến hàm main(). Chính vì vậy dù chạy bao nhiêu lần thì 12 bit cuối đó cũng không đổi.
 - Lưu ý là 12 bit cuối đó là page offset (offset của trang nhớ đó) chứ không phải offset tính từ binary base. 
 
-
+<h1 align="center">TIỆM BIMBIM CỦA HNAIW</h1>
