@@ -76,6 +76,9 @@ p.sendlineafter(b'lua chon> ',b'4')
 
 - Em nhập vào p64 của địa chỉ system và đúng là scanf đã trả về 0 
 
+# Note những thứ em học được 
+- Bài học em rút ra là khi khai thác hàm nào thì em cần phải đọc kĩ và hiểu hàm đó trong code. Như khi em nhập địa chỉ system vào, lẽ ra em phải đọc kĩ và hiểu format `%lx` của hàm scanf, em mất thời gian khá lâu để suy nghĩ các đưa địa chỉ system vào. Nhưng cuối cùng em chọn cách nhập tay luôn để chừa thời gian sang bài khác.
+
 # Script 
 ```py
 #!/usr/bin/env python3
