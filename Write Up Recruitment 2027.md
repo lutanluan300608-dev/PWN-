@@ -274,5 +274,5 @@ p.interactive()
 2. Từ bài này mà em cũng học thêm được về địa chỉ và cách sắp xếp dữ liệu trong trang nhớ.
 - Một file chương trình sẽ gồm nhiều trang nhớ khác nhau, mỗi trang nhớ có kích thước 4096 byte. Khi chạy chương trình thì các trang nhớ sẽ được sắp xếp có thể không theo thứ tự mà rải vào những vùng trống.
 - Hàm main() là dữ liệu nằm trong 1 trang nhớ, và 12 bit thấp đó chính là offset từ đầu trang nhớ đang chứa hàm main() đến hàm main(). Chính vì vậy dù chạy bao nhiêu lần thì 12 bit cuối đó cũng không đổi.
-- Lưu ý là 12 bit cuối đó là page offset (offset của trang nhớ đó) chứ không phải offset tính từ binary base. 
+- Lưu ý là 12 bit đó là page offset (offset của trang nhớ đó) chứ không phải offset tính từ binary base. 
 
