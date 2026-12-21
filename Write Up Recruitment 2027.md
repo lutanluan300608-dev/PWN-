@@ -1,5 +1,5 @@
-# Phân tích code
-
+# A_gift_for_AT23
+## Phân tích code
 <img width="638" height="467" alt="Screenshot 2026-12-20 222905" src="https://github.com/user-attachments/assets/bb1158b0-b81c-4834-b361-ececbf6d9116" />
 
 - Hàm main sẽ gọi hàm gift()
@@ -13,7 +13,7 @@
 - Lần thứ 2 em sẽ leak địa chỉ libc sau đó lấy gadget cần thiết và nhảy vào hàm system()
 
 
-# Khai thác
+## Khai thác
 ### Leak Canary
 ```
 payload = b'A'*25
@@ -75,7 +75,7 @@ p.sendafter(b'> ', payload)
 - Do flag không nằm ở thư mục hiện tại mà nằm ở thư mục gốc nên em cần thêm dấu "/" ở phía trước làm đường dẫn flag.
 
 
-# Script của em
+## Script của em
 ```
 #!/usr/bin/env python3
 
@@ -131,7 +131,7 @@ p.sendafter(b'> ', payload)
 p.interactive()
 ```
 
-# Note những điều em học được
+## Note những điều em học được
 1. Do em mất rất nhiều thời gian ở đoạn leak địa chỉ binary (mà không cần thiết đến). Em cần phải tập trung suy nghĩ vào những cái em có thể điều khiển được. Nếu đã có được hướng khai thác thì em cần chú ý những phần mà em sắp dùng đến. Ví dụ mục tiêu của em là quay về hàm main() qua saved-rip thì cần phải quan sát kỹ saved-rip và địa chỉ hàm main()
 2. Từ bài này mà em cũng học thêm được về địa chỉ và cách sắp xếp dữ liệu trong trang nhớ.
 - Một file chương trình
