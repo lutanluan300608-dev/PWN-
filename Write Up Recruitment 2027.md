@@ -1,4 +1,4 @@
-# A_gift_for_AT23
+$$\color{cyan}{\text{Tiêu đề phụ}}$$
 ## Phân tích code
 <img width="638" height="467" alt="Screenshot 2026-12-20 222905" src="https://github.com/user-attachments/assets/bb1158b0-b81c-4834-b361-ececbf6d9116" />
 
