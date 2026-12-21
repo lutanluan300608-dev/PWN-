@@ -14,7 +14,7 @@
 
 <img width="648" height="608" alt="Screenshot 2026-12-21 182316" src="https://github.com/user-attachments/assets/9deb661b-ce3d-4ef2-b443-6842374cfcb9" />
 
-- Do format nhập vào của scanf v6, v4 là `%lu` (số nguyên 8 byte không dấu) nhưng khi thực hiện so sánh thì cả 2 biến đều bị ép kiểu lại còn `int` (số nguyên 4 byte có dấu). Nên nếu em nhập vào 1 số cực lớn với `%lu` và vượt kích thước của `int`, số đó khi qua so sánh dạng `int` sẽ bị ép ngược về số âm, và em có thể try cập được ngược lên các giá trị phía trên.    
+- Do format nhập vào của scanf v6, v4 là `%lu` (số nguyên 8 byte không dấu) nhưng khi thực hiện so sánh thì cả 2 biến đều bị ép kiểu lại còn `int` (số nguyên 4 byte có dấu). Nên nếu em nhập vào 1 số cực lớn với `%lu` và vượt kích thước của `int`, số đó khi qua so sánh dạng `int` sẽ bị ép ngược về số âm, và em có thể truy cập được ngược lên các giá trị phía trên (Chương trình chỉ giới hạn số dương index<=31 chứ không giới hạn số âm).    
 _**-> Interger Overflow + Out of bounds**_
 
 <img width="970" height="503" alt="Screenshot 2026-12-21 183449" src="https://github.com/user-attachments/assets/4f8c185d-9374-4e19-b6d2-4807907df411" />
@@ -199,7 +199,7 @@ libc.address = libc_leak-0x2a641
 ```
 <img width="507" height="55" alt="Screenshot 2026-12-21 144448" src="https://github.com/user-attachments/assets/70eb4738-0846-4561-951f-53aade33a088" />
 
-- Leak được libc thì em sẽ tính offset để có được libc base rồi tìm gadget
+- Leak được libc thì em sẽ tính offset để có được libc base rồi tìm gadget từ libc. 
 
 ### RETURN TO SYSTEM
 ```py
