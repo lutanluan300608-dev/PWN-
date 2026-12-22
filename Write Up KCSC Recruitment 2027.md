@@ -1,6 +1,6 @@
 <h1 align="center">TIỆM BIMBIM CỦA HNAIW</h1>
 
-# Phân tích IDA
+# Đọc IDA
 <img width="1327" height="677" alt="Screenshot 2026-12-21 175406" src="https://github.com/user-attachments/assets/f3e6e978-4dfc-486d-b829-166ce054942b" />
 
 - Ở hàm main() thì chương trình sẽ chạy 1 vòng lặp vô hạn cho phép em chọn các option khác nhau
