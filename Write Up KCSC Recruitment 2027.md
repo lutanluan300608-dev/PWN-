@@ -280,7 +280,7 @@ p.interactive()
 
 <h1 align="center">Bổ sung chall: Free fire shop</h1>
 
-# IDA
+# Xác định Bug
 - Bài này đối với em code khá dài và khá khó để tìm thấy bug.
 
 
