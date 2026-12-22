@@ -151,7 +151,8 @@ p.interactive()
 
 # Khai thác
 ### Leak Canary
-- Do byte đầu của canary luôn là null byte nên em ghi tràn lố 1 byte để leak các byte còn lại.
+- buf có kích thước là 24 byte vầ bên dưới là canary
+- Do byte đầu của canary luôn là null byte nên em ghi tràn lố 1 byte để leak các byte còn lại
 ```py
 payload = b'A'*25
 p.sendafter(b'> ',payload)
@@ -271,7 +272,7 @@ p.interactive()
 
 ## Note những điều em học được
 1. Do em mất rất nhiều thời gian ở đoạn leak địa chỉ binary (mà không cần thiết đến). Em cần phải tập trung suy nghĩ vào những cái em có thể điều khiển được. Nếu đã có được hướng khai thác thì em cần chú ý những phần mà em sắp dùng đến. Ví dụ mục tiêu của em là quay về hàm main() qua saved-rip thì cần phải quan sát kỹ saved-rip và địa chỉ hàm main()
-2. Từ bài này mà em cũng học thêm được về địa chỉ và cách sắp xếp dữ liệu trong trang nhớ.
+2. Từ bài này mà em cũng học thêm được về địa chỉ và cách sắp xếp dữ liệu trong trang nhớ. Em có tìm hiểu tại sao dù chạy bao nhiêu lần mà 12 bit cuối của hàm main() lại luôn không đổi
 - Một file chương trình sẽ gồm nhiều trang nhớ khác nhau, mỗi trang nhớ có kích thước 4096 byte. Khi chạy chương trình thì các trang nhớ sẽ được sắp xếp có thể không theo thứ tự mà rải vào những vùng trống.
 - Hàm main() là dữ liệu nằm trong 1 trang nhớ, và 12 bit thấp đó chính là offset từ đầu trang nhớ đang chứa hàm main() đến hàm main(). Chính vì vậy dù chạy bao nhiêu lần thì 12 bit cuối đó cũng không đổi.
 - Lưu ý là 12 bit đó là page offset (offset của trang nhớ đó) chứ không phải offset tính từ binary base. 
