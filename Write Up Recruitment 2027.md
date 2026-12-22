@@ -211,8 +211,7 @@ p.sendafter(b'> ', payload)
 ```
 <img width="937" height="270" alt="Screenshot 2026-12-21 145448" src="https://github.com/user-attachments/assets/f92b1e71-cd65-4235-91a7-4290bb966864" />
 
-- Do flag không nằm ở thư mục hiện tại mà nằm ở thư mục gốc nên em cần thêm dấu "/" ở phía trước làm đường dẫn flag.
-
+- Do bài này flag không nằm ở thư mục hiện tại nên em cần tìm, và em thấy flag nằm ở root. 
 
 # Script của em
 ```py
