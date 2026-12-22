@@ -280,6 +280,7 @@ p.interactive()
 
 <h1 align="center">Bổ sung chall: Free fire shop</h1>
 
+
 # Xác định Bug
 - Bài này đối với em code khá dài và khá khó để tìm thấy bug.
 
@@ -367,7 +368,7 @@ p.sendlineafter(b'> ', b'6')
 <img width="787" height="238" alt="Screenshot 2026-12-22 215541" src="https://github.com/user-attachments/assets/5a57212a-86d7-4930-8742-b83fabcf41ff" />
 
 # Script của em 
-```
+```py
 #!/usr/bin/env python3
 
 from pwn import *
@@ -419,7 +420,4 @@ p.sendlineafter(b'> ', b'6')
 
 
 p.interactive()
-
-
 ```
-
