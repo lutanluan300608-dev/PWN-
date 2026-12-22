@@ -4,7 +4,7 @@
 <img width="1327" height="677" alt="Screenshot 2026-12-21 175406" src="https://github.com/user-attachments/assets/f3e6e978-4dfc-486d-b829-166ce054942b" />
 
 - Ở hàm main() thì chương trình sẽ chạy 1 vòng lặp vô hạn cho phép em chọn các option khác nhau
-1. Nhập giá bimbim: cho phép em nhập vào biến v6 để chọn vị trí, v6 sẽ là biến index. Và nhập giá trị (dữ liệu) vào biến v5. Rồi chương trình sẽ ghi giá trị vào vào vị trí index em nhập.
+1. Nhập giá bimbim: cho phép em nhập vào biến v6 để chọn vị trí, v6 sẽ là biến index. Và nhập giá trị (dữ liệu) vào biến v5. Rồi chương trình sẽ ghi giá trị vào vị trí index của mảng table đã nhập.
 2. Xem giá bimbim: chọn vị trí bằng cách nhập vào biến v4, v4 sẽ là index và chương trình sẽ in ra giá trị tại index em nhập. 
 3. Ghi lời nhắn: nhập dữ liệu vào biến note 
 4. Xem lời nhắn: in ra lời nhắn
