@@ -421,3 +421,5 @@ p.sendlineafter(b'> ', b'6')
 
 p.interactive()
 ```
+# Note những điều em học được
+- Bài này đòi hỏi em phải tập trung kỹ đọc và hiểu code, và cũng cần nhạy để phát hiện lỗi sớm hơn
