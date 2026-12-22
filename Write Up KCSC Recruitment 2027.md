@@ -48,7 +48,7 @@ libc.address = libc_leak - 0x60100
 ```
 <img width="512" height="83" alt="Screenshot 2026-12-21 200507" src="https://github.com/user-attachments/assets/f62a84c8-2b57-4c21-b891-6745df90c91f" />
 
-- Em truy cập ngược lên và in ra được địa chỉ libc của hàm printf, rồi từ đó tính được offset libc base
+- Em đếm và truy cập ngược lên và in ra được địa chỉ libc của hàm printf, rồi từ đó tính được offset libc base
 
 ### Ghi /bin/sh vào biến note
 ```py
