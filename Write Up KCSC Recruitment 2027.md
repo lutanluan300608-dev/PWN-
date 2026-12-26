@@ -756,3 +756,7 @@ p.sendlineafter(b'lua chon> ', b'5')
 p.interactive()
 
 ```
+
+# Note những điều em học được
+- Bài này buộc em phải đọc sâu vào mã assembly chứ không chỉ khai thác được theo cách đọc mã C thông thường
+- Em cũng cần suy nghĩ kỹ và tập trung vào điểm em đang đứng hiện tại để có thể tìm ra hướng tiếp theo (lúc đầu em tìm cách để xét has_note bằng 0 để lấy lần read thứ 2 nên mất khá lâu, mãi lúc sau em mới để ý đến lệnh leave ở hàm main)
