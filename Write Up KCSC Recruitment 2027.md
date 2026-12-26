@@ -1,4 +1,4 @@
-<img width="597" height="633" alt="image" src="https://github.com/user-attachments/assets/890b63f5-f581-4cf2-a5fb-be14460b26d9" /><h1 align="center">TIỆM BIMBIM CỦA HNAIW</h1>
+<h1 align="center">TIỆM BIMBIM CỦA HNAIW</h1>
 
 # Đọc IDA
 <img width="1327" height="677" alt="Screenshot 2026-12-21 175406" src="https://github.com/user-attachments/assets/f3e6e978-4dfc-486d-b829-166ce054942b" />
