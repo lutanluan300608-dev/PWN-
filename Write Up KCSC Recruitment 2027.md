@@ -763,3 +763,6 @@ p.interactive()
 # Note những điều em học được
 - Bài này buộc em phải đọc sâu vào mã assembly chứ không chỉ khai thác được theo cách đọc mã C thông thường
 - Em cũng cần suy nghĩ kỹ và tập trung vào điểm em đang đứng hiện tại để có thể tìm ra hướng tiếp theo 
+
+
+<h1 align="center">Bổ sung chall: A gift for AT23 revenge</h1>
