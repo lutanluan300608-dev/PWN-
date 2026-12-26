@@ -693,6 +693,9 @@ p.sendlineafter(b'lua chon> ', b'1')
 p.sendlineafter(b'Ten khach hang> ', payload)
 p.sendlineafter(b'lua chon> ', b'5')
 ```
+<img width="926" height="397" alt="Screenshot 2026-12-26 191103" src="https://github.com/user-attachments/assets/9aab6499-a14f-443b-bd61-03a86fb03268" />
+
+
 
 # Script solve của em
 ```py
