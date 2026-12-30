@@ -963,3 +963,32 @@ p.sendafter(b'> ', payload)
 
 p.interactive()
 ```
+
+<h1 align="center">Bổ sung chall: KTV</h1>
+
+# IDA
+<img width="642" height="622" alt="Screenshot 2026-12-30 191702" src="https://github.com/user-attachments/assets/99b9315e-4095-4f8e-99fc-50e3f19388d2" />
+
+- Chạy vòng lặp cho phép chọn 3 option
+1. Shoutout: gọi shoutout() nhập tên vào buf và in ra chuỗi vừa nhập
+2. Sing: gọi sing(), nhập lyrics vào buf và in ra chuỗi vừa nhập
+3. Thoát
+
+# Xác định Bug
+<img width="1065" height="542" alt="Screenshot 2026-12-30 195547" src="https://github.com/user-attachments/assets/b82e0745-276e-4c50-b294-7574bc4d271c" />
+<img width="331" height="128" alt="Screenshot 2026-12-30 195152" src="https://github.com/user-attachments/assets/9ac179c9-6427-4829-b8b2-3882ee834206" />
+
+
+- Trong hàm sing() em thấy ngay lỗi Format String `printf(dest)`.
+
+### Giải thích luồng chạy
+- Đầu tiên chương trình sẽ copy "You sang: " vào biến `src`.
+- Sau đó cho phép nhập vào `buf` 100 byte.
+- Rồi copy `src` là "You sang: " vào `dest`. Rồi copy toàn bộ buf vừa nhập ở trên vào `v5`.
+- Sau đó kiểm tra buf xem có byte `\n` hay `\r` hay không, nếu có sẽ biến nó thành byte null
+- Cuối cùng là kiểm tra xem trong `buf` đã nhập có byte % và các ký tự cấm là p, s, x, X hay không. Nếu có sẽ phải nhập lại
+
+### Cách em bypass
+- Thứ nhất là lỗi Format String. Vì `printf(dest)` là in ra chuỗi "You sang: " nhưng do không có byte null để dừng in, printf sẽ tiếp tục đọc sang xuống dưới là biến `v5`. Mà `v5` là được copy từ `buf` qua nên em chỉ việc nhập Format String của em vào `buf` thôi
+- Nhưng cần phải bypass kiểm tra byte cấm %. Do chương trình dùng `strchr` để kiểm tra và cũng chỉ kiểm tra `buf` chứ không kiểm tra `v5`, mà hàm đó sẽ ngắt khi gặp null byte. Nên em sẽ nhập byte `\n` vào đầu `buf`, khi chạy byte `\n` sẽ biến thành null byte đồng thời ngắt luôn kiểm tra `strchr`
+- Còn has_format_conversion nó kiểm tra `dest` và sang `v5` luôn nên em phỉa dùng cách khác để leak địa chỉ libc chứ không thể leak địa chỉ bằng %p 
