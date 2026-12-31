@@ -1354,5 +1354,6 @@ p.interactive()
 
 ```
 
-
+# Note 
+- Bài này yêu cầu em phải hiểu kỹ luồng chạy của hàm, em cần đọc kỹ từ trên xuống và phân tích hàm làm gì, có gì để tìm cách bypass
 
