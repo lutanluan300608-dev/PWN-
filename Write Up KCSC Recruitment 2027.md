@@ -1174,6 +1174,12 @@ package1 = {
 }
 order1 = sorted(package1, key=package1.get)
 ```
+- Tới đây em phải sửa lại vế của package1 vì nếu để như ban đầu là `(pop_rdi >> 32) & 0xffff:rip + 4` và `(binsh >> 32) & 0xffff:rip + 12` thì dẫn đến cả 2 key bị trùng nhau, do cả 2 đều lấy 2 byte và 2 byte đó giống nhau 
+- Format: Key:Value, nếu key bị trùng nhau thì key cuối cùng sẽ ghi đè lên
+- Ví dụ:
+
+
+
 ### Sửa lại pop_rdi
 ```py
 payload = b'A\n'
