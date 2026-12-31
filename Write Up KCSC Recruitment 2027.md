@@ -1178,7 +1178,11 @@ order1 = sorted(package1, key=package1.get)
 - Format: Key:Value, nếu key bị trùng nhau thì key cuối cùng sẽ ghi đè lên
 - Ví dụ:
 
+<img width="1057" height="442" alt="Screenshot 2026-12-31 205605" src="https://github.com/user-attachments/assets/b2902770-eb69-47cb-bbb1-3635a76fbc2d" />
 
+<img width="1450" height="497" alt="Screenshot 2026-12-31 210437" src="https://github.com/user-attachments/assets/5913e1ad-0fe5-4ea7-9a2f-4b7daf228334" />
+
+- Cách ghi sau khi đổi lại thì địa chỉ rip đóng vai trò là key nên key không bị trùng, còn value có thể giống nhau
 
 ### Sửa lại pop_rdi
 ```py
@@ -1198,6 +1202,8 @@ p.sendlineafter(b'lyrics: ', payload)
 ```
 
 <img width="600" height="193" alt="Screenshot 2026-12-30 215145" src="https://github.com/user-attachments/assets/db20ff76-b6e7-443a-b7d1-ab329629e5de" />
+
+- Do package sửa lại nên em cũng sửa lại payload
 
 # Script của em
 ```py
