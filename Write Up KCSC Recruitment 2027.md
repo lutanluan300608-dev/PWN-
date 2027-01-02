@@ -1361,3 +1361,30 @@ p.interactive()
 
 # IDA
  <img width="510" height="462" alt="Screenshot 2027-01-02 204207" src="https://github.com/user-attachments/assets/e96d7197-f427-41e8-a949-c99029930169" />
+
+ - Hàm main() gọi hàm show_profire(), trong show_profile() sẽ gọi hàm read_feedback() và confirm() cho phép nhập dữ liệu vào
+
+# Lớp bảo vệ
+<img width="956" height="220" alt="Screenshot 2027-01-02 221433" src="https://github.com/user-attachments/assets/fdb3fb48-abe1-4b54-9829-bf8f1df89355" />
+
+
+
+# Xác định Bug
+
+<img width="680" height="140" alt="Screenshot 2027-01-02 220753" src="https://github.com/user-attachments/assets/f3e25c03-3959-47c0-a6ba-8dc956f59bcb" />
+
+<img width="645" height="140" alt="Screenshot 2027-01-02 220819" src="https://github.com/user-attachments/assets/8a01def2-72da-426c-89d4-2989ac451475" />
+
+- Cả 2 hàm read_feedback() và confirm() đều có lỗi Buffer Overflow.
+- Hàm read_feedback() chỉ tràn 8 byte, tức là chỉ ghi đè qua được saved-rbp. 
+- Còn hàm confirm() tràn được 40 byte, đủ cho gadget pop_rdi và return vào system. Nhưng trước tiên phải leak được libc.
+- Đầu tiên phải tìm cách tận dụng lỗi BOF đầu tiên ở read_feedback()
+
+<img width="510" height="462" alt="Screenshot 2027-01-02 204207" src="https://github.com/user-attachments/assets/7eab41b4-a71f-4e0a-a1e8-0ab29640c90b" />
+
+- Các lệnh puts phía dưới in ra với tham số là các biến s, v2, v3 và v4. Và các biến đó đều dùng rbp làm mốc trừ đi offset để ra được vị trí của biến đó
+- Vậy nếu như em ghi đè saved-rbp trong read_feedback() thì khi quay lại show_profile() và thực hiện puts thì nó sẽ in ra vị trí khác
+
+
+
+
