@@ -1357,3 +1357,7 @@ p.interactive()
 # Note 
 - Bài này yêu cầu em phải hiểu kỹ luồng chạy của hàm, em cần đọc kỹ từ trên xuống và phân tích hàm làm gì, có gì để tìm cách bypass
 
+<h1 align="center">Bổ sung chall: kcsc_recruitment</h1>
+
+# IDA
+ <img width="510" height="462" alt="Screenshot 2027-01-02 204207" src="https://github.com/user-attachments/assets/e96d7197-f427-41e8-a949-c99029930169" />
